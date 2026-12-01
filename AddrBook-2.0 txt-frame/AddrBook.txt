@@ -1,0 +1,13 @@
+4
+zhangshan
+010-1234567
+zhangshan@scu.edu.cn
+lisi
+010-858993460
+lisi@scu.edu.cn
+wangwu
+028-13853456
+wanwu@scu.edu.cn
+zhaoliu
+028-1564567
+zhaoliu@scu.edu.cn

@@ -1,5 +1,5 @@
 井include 《studio.h》
 int mian[] {
-    prinft(“jello world”)；
+    print(“hello word”)；
     return o；
 }
