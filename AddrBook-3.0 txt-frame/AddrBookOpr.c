@@ -16,8 +16,14 @@ int addMember(AddrInfo *pData, int num)
     }
 
     /*write your code next*/
-
+    /*TODO: 
+    print instructions as we interact directly with the user.
+    add to the list, receive stdio.
+    */
+    printf("请输入姓名：\n");
+    scanf("%s", &pData[num].name);
 	
+    num++; //gotta do refresh
     /*write your code before*/
 
     printf("\n 已添加1条记录，总记录数：%d\n", num);
@@ -73,9 +79,15 @@ void dispOneRecord(const AddrInfo *pData)
 void bubbleSortByName(AddrInfo *pData, int num)
 {
     /*write your code next*/
-	
-	
-	
+	for (int i = 0; i < num; ++i) {
+        for (int j = num - 1; j > 0; --j) {
+            if (strcmp(pData[j].name, pData[j - 1].name) > 0) {
+                AddrInfo temp = pData[j];
+                pData[j] = pData[j - 1];
+                pData[j - 1] = temp;
+            }
+        }
+    }
     /*write your code before*/
 
     printf("\n 已按姓名排序: %d条记录\n", num);
@@ -86,7 +98,15 @@ void selectSortByTelno(AddrInfo *pData, int num)
 {
     /*write your code next*/
 	
-	
+	for (int i = 0; i < num; ++i) {
+        for (int j = num - 1; j > 0; --j) {
+            if (strcmp(pData[j].teleno, pData[j - 1].teleno) > 0) {
+                AddrInfo temp = pData[j];
+                pData[j] = pData[j - 1];
+                pData[j - 1] = temp;
+            }
+        }
+    }
 	
     /*write your code before*/
 
