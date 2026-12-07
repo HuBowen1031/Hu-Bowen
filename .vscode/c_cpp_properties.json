@@ -12,6 +12,7 @@
             "compilerArgs": [
                 "-Wall",
                 "-Wextra",
+                "-Wshadow",
                 "-g"
             ]
         }

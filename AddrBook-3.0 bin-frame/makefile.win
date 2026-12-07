@@ -1,0 +1,38 @@
+# Project: Project1
+# Makefile created by Red Panda C++ 3.3.3147
+
+CXX      = "g++.exe"
+CC       = "gcc.exe"
+WINDRES  = "windres.exe"
+RM       = del /q /f
+CD       = cd /d
+LIBS     = "-Wl,--stack,12582912"
+INCS     = 
+CXXINCS  = 
+CXXFLAGS = $(CXXINCS) "-g3" "-pipe" "-Wall" "-D_DEBUG"
+CFLAGS   = $(INCS) "-g3" "-pipe" "-Wall" "-D_DEBUG"
+WINDRESFLAGS = 
+OBJ      = AddrBookOpr.o AddrBookFile.o AddrBook.o
+BIN      = AddrBook.exe
+LINKOBJ  = "AddrBookOpr.o" "AddrBookFile.o" "AddrBook.o"
+CLEANOBJ = "AddrBookOpr.o" "AddrBookFile.o" "AddrBook.o" "AddrBook.exe"
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	-$(RM) $(CLEANOBJ) >NUL 2>&1
+
+AddrBook.exe: $(OBJ)
+
+	$(CC) $(LINKOBJ) -o "AddrBook.exe" $(LIBS)
+
+AddrBookOpr.o: AddrBookOpr.c AddrBookOpr.h AddrInfo.h AddrBookFile.h
+	$(CC) -c "AddrBookOpr.c" -o "AddrBookOpr.o" $(CFLAGS)  -finput-charset=UTF-8 -fexec-charset=gbk
+
+AddrBookFile.o: AddrBookFile.c AddrBookOpr.h AddrInfo.h AddrBookFile.h
+	$(CC) -c "AddrBookFile.c" -o "AddrBookFile.o" $(CFLAGS)  -finput-charset=UTF-8 -fexec-charset=gbk
+
+AddrBook.o: AddrBook.c AddrBookOpr.h AddrInfo.h AddrBookFile.h
+	$(CC) -c "AddrBook.c" -o "AddrBook.o" $(CFLAGS)  -finput-charset=UTF-8 -fexec-charset=gbk

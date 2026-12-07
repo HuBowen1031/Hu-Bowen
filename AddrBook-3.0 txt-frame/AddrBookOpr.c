@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "AddrBookOpr.h"
 
 
@@ -9,10 +10,10 @@ int addMember(AddrInfo *pData, int num)
     char chTemp[10];
   	AddrInfo nc;
 
-    if (num > MAX_LEN)
+    if (num >= MAX_LEN)
     {
         printf("已超过最大限制\n");
-        return -1;
+        return num;
     }
 
     /*write your code next*/
@@ -20,10 +21,23 @@ int addMember(AddrInfo *pData, int num)
     print instructions as we interact directly with the user.
     add to the list, receive stdio.
     */
-    printf("请输入姓名：\n");
-    scanf("%s", &pData[num].name);
-	
-    num++; //gotta do refresh
+    printf("请输入姓名：");
+    scanf("%16s", pData[num].name);
+    
+    char sexC = 0;
+    while (sexC != 'F' && sexC != 'M') {
+        printf("请输入性别：(F/M)");
+        scanf(" %c", &sexC);
+        if (sexC == 'F') pData[num].sex = FEMALE;
+        else if (sexC == 'M') pData[num].sex = MALE;
+    }
+    
+	printf("请输入电话：");
+    scanf("%16s", pData[num].teleno);
+    printf("请输入email：");
+    scanf("%32s", pData[num].email);
+
+    num++; //gotta do refresh, which reflects on return.
     /*write your code before*/
 
     printf("\n 已添加1条记录，总记录数：%d\n", num);
@@ -41,6 +55,23 @@ int delMember(AddrInfo *pData, int num)
     gets(name) ;
 
     /*write your code next*/
+    //first find
+    int found = 0;
+    for(i = 0; i < num; i++) {
+        if (strcmp(name, pData[i].name) == 0) {
+            found = 1;
+            break; //then i is exactly where the index is
+        }
+    }
+
+    
+    if (found) {
+        for (j = i; j < num - 1; j++) {
+            pData[j] = pData[j + 1];
+        }
+        
+        num--;
+    }
 
 
     /*write your code before*/

@@ -1,0 +1,49 @@
+#include  <stdio.h>
+#include "AddrInfo.h"
+
+/*从文件中读入保存的记录信息*/
+int ReadDataFromFile(const char *fname, AddrInfo *pData)
+{
+    int i=0, num=0;
+    FILE *fp1 = fopen(fname, "rb");
+    if(fp1==NULL)
+    {
+        printf("file: %s not exist\n", fname);
+        return 0;
+    }
+
+    /*write your code next*/
+    while (num < MAX_LEN && fread(&pData[num], sizeof(AddrInfo), 1, fp1) == 1) {
+        num++;
+    }
+
+    /*write your code before*/
+
+    fclose(fp1);
+
+    printf("reading %d records from file\n", num);
+
+    return num;
+}
+
+/*将所有记录写入文件*/
+int  WriteDataToFile( const char *filename, AddrInfo *pData, int num)
+{
+    int i;
+    FILE *fp2 = fopen(filename,"wb");
+    if(fp2==NULL)
+        return 1;
+
+    /*write your code next*/
+    for (i = 0; i < num; ++i) {
+        fwrite(&pData[i], sizeof(AddrInfo), 1, fp2);
+    }
+
+    /*write your code before*/
+
+    fclose(fp2);
+
+    printf("saving %d records to file\n", num);
+
+    return 0;
+}

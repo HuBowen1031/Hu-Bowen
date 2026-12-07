@@ -14,14 +14,14 @@ int ReadDataFromFile(const char *fname, AddrInfo *pData)
 
     /*write your code next*/
 
-    fscanf("%d", &num);
+    fscanf(fp1, "%d", &num);
     for (i = 0; i < num; ++i) {
-        fscanf("%s", &(pData[i].name));
+        fscanf(fp1, "%s", &(pData[i].name));
 
         int sex;
         fscanf(fp1, "%d", &sex);
         if (sex == 0) pData[i].sex = FEMALE;
-        else pData[i].sex = FEMALE;
+        else pData[i].sex = MALE;
 
         fscanf(fp1, "%s", &(pData[i].teleno));
         fscanf(fp1, "%s", &(pData[i].email));
@@ -45,7 +45,13 @@ int  WriteDataToFile( const char *filename, AddrInfo *pData, int num)
         return 1;
 
     /*write your code next*/
-
+    fprintf(fp2, "%d\n", num);
+    for (i = 0; i < num; ++i) {
+        fprintf(fp2, "%s\n", pData[i].name);
+        fprintf(fp2, "%d\n", (pData[i].sex == MALE) ? 1 : 0);
+        fprintf(fp2, "%s\n", pData[i].teleno);
+        fprintf(fp2, "%s\n", pData[i].email);
+    }
 
     /*write your code before*/
 
